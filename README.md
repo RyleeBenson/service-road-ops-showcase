@@ -15,7 +15,7 @@ This repository is a snapshot of an earlier version, when the product was called
 | **Dispatch** | A timeline board for every truck and crew. Bookings are checked before they save: double bookings, lapsed safety tickets, licence class, hours of service and service due are blocked with the reason. "Suggest" ranks trucks and crews by drive time (Azure Maps truck routing) and qualifications. |
 | **Field tickets to invoices** | Tickets are written and signed on the phone and work offline. They're checked against each customer's agreed rates before invoicing, and export in QuickBooks' format. |
 | **Safety** | Hazard assessments, tailgates, near misses, incidents and corrective actions, plus lone-worker journey check-ins with overdue alerts. |
-| **Time and pay** | Timesheets drafted from bookings, tickets and phone clock taps, Alberta overtime rules, and a payroll export. |
+| **Time and pay** | Timesheets drafted from bookings, tickets and phone clock taps, overtime rules, and a payroll export. |
 | **Finance** | Revenue, receivables and DSO, profit by truck, job and customer with the reason, and a 30/90-day forecast. |
 | **AI** | "Ask anything" with role-scoped tools; every answer cites the records it used. Scheduled reports are written from the data, and customer-facing reports wait for a person to approve them. Inbox email is classified and routed, and AI reads photos into records. |
 | **Field record** | Phone clock (location only on a tap, under a written policy), job photos, a job story with a cited AI summary, AI day reports, and QR equipment tags and inventory. |
