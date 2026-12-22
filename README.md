@@ -1,8 +1,10 @@
-# Service Road Ops
+# OSMOSIS, by Service Road
 
-**A multi-tenant operations platform for oilfield service companies:** dispatch, field tickets to invoices, safety, timesheets, finance and an AI assistant that cites its sources. It runs in production on Azure.
+**A multi-tenant AI workspace for running a business:** scheduling, job tickets to invoices, safety, timesheets, finance and an AI assistant that cites its sources. It runs in production on Azure.
 
-**Live demo, no sign-up:** [demo.serviceroad.ca/try](https://demo.serviceroad.ca/try). Pick owner, dispatcher, sales, office, crew or customer and look around Northbound Field Services, a made-up company running the real app.
+**Live demo, no sign-up:** [demo.serviceroad.ca/try](https://demo.serviceroad.ca/try). Pick a role and look around Fairmeasure Instruments, a made-up company running the real app.
+
+This repository is a snapshot of an earlier version, when the product was called Service Road Ops. The pictures and code are from then. See [serviceroad.ca](https://serviceroad.ca) for what it does today.
 
 ![Owner home](docs/screens/home-1600.webp)
 
@@ -18,7 +20,7 @@
 | **AI** | "Ask anything" with role-scoped tools; every answer cites the records it used. Scheduled reports are written from the data, and customer-facing reports wait for a person to approve them. Inbox email is classified and routed, and AI reads photos into records. |
 | **Field record** | Phone clock (location only on a tap, under a written policy), job photos, a job story with a cited AI summary, AI day reports, and QR equipment tags and inventory. |
 | **Company records** | Documents and photos of paperwork, read into text by AI, with role-filtered search exposed to the assistant. |
-| **Facilities** | 125,000 public Petrinex facilities on a map, each with a full page: drilling nearby, whether we work there, contacts and site-visit route planning (best order by truck routing). |
+| **Facilities** | 125,000 public facility records on a map, each with a full page: whether we work there, contacts and site-visit route planning (best order by truck routing). |
 | **Customer portal** | Customers see only their own jobs, tickets, invoices and messages. |
 
 <p>
@@ -40,7 +42,7 @@
 - **Security.** HSTS, a strict CSP with no third-party scripts, frame-ancestors none, passwordless email-code sign-in with attempt limits, and httpOnly sessions.
 - **Operations.** Scheduled jobs can run as separate container jobs, each run is recorded with an overdue/failing health endpoint, and there's a written restore procedure plus a pre-deploy smoke test that checks every role.
 - **One codebase, two runtimes.** The Hono API was written for Cloudflare Workers and D1, and now runs on Node with PostgreSQL through a small adapter (`worker/src/db/pg.ts`) that keeps the D1 interface and translates SQLite SQL.
-- **Public data pipelines.** Daily ingest of AER well licences and spud reports, 125k Petrinex facilities, Alberta 511 road conditions, and an Alberta township-system (LSD) to GPS converter.
+- **Public data pipelines.** Daily ingest of public licence records, 125k facility records and road conditions, and a land-survey to GPS converter.
 
 ## Stack
 
@@ -73,6 +75,6 @@ API keys come from environment variables (see `server/env.ts`); none are in this
 
 ---
 
-Built by Service Road, Northern Alberta. This is a cleaned public copy for portfolio review: the client's real name, infrastructure identifiers and private history are removed, and the demo uses a fictional company.
+Built by [Service Road](https://serviceroad.ca). This is a cleaned public copy for portfolio review: infrastructure identifiers and private history are removed, and the demo uses a fictional company.
 
 © 2026 Service Road. All rights reserved. The source is shared for review, not licensed for reuse.
